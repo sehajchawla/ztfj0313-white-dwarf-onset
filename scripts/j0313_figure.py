@@ -84,7 +84,7 @@ a.errorbar(dt(g.mjd), g.g, g.gerr, fmt='o', ms=4, mfc=C['gaia'], mec='white', me
            capsize=0, label='Gaia DR4 G (per transit)', zorder=4)
 if len(AT):
     a.errorbar(dt(AT.mjd), AT.rel, AT.err, fmt='D', ms=3.5, mfc='white', mec=ATC, mew=0.9, ecolor=ATC, elinewidth=0.7,
-               capsize=0, label='ATLAS o (nightly)', zorder=2)
+               capsize=0, label='ATLAS o (nightly, Dec 1-Jan 15)', zorder=2)
 style(a); a.set_ylim(0.35, 1.2); a.set_xlim(dt(lo), dt(hi))
 a.xaxis.set_major_locator(mdates.MonthLocator()); a.xaxis.set_major_formatter(mdates.DateFormatter('%Y %b'))
 a.legend(loc='lower center', bbox_to_anchor=(0.5, 1.0), frameon=False, ncol=4, handletextpad=0.3, columnspacing=1.2)

@@ -49,8 +49,13 @@ for b, s in (('zg', 'g'), ('zr', 'r')):
         return dict(target_median=round(a_[0], 3), target_err=round(a_[1], 3), n_nights=a_[2],
                     comps_median=round(float(np.median([x[0] for x in c_])), 3), comps_sd=round(float(np.std([x[0] for x in c_])), 3))
     ep = dict(before_2024_jul_nov=nm_block('2024-07-01', '2024-12-01'), during_2025_jan_sep=nm_block('2025-01-01', '2025-10-01'))
-    ep['drop'] = round(1 - ep['during_2025_jan_sep']['target_median'] / ep['before_2024_jul_nov']['target_median'], 3)
-    ep['drop_err'] = round(float(np.hypot(ep['during_2025_jan_sep']['target_err'], ep['before_2024_jul_nov']['target_err'])), 3)
+    a0, a1 = nightly_median(tgt, '2024-07-01', '2024-12-01'), nightly_median(tgt, '2025-01-01', '2025-10-01')
+    ep['drop'] = round(float(1 - a1[0] / a0[0]), 3)   # from unrounded medians
+    ep['drop_err'] = round(float((a1[0] / a0[0]) * np.hypot(a1[1] / a1[0], a0[1] / a0[0])), 3)
+    # monthly medians of nightly means in 2024-2025, to show the sampling (ZTF has a seasonal gap)
+    tm = tgt[(tgt.mjd >= Time('2024-07-01').mjd)].copy(); tm['night'] = np.floor(tm.mjd - 0.5).astype(int)
+    nm = tm.groupby('night').rel.mean(); mon = Time(nm.index.to_numpy() + 0.5, format='mjd').strftime('%Y-%m')
+    ep['monthly'] = {m_: dict(n=int(c_), rel=round(float(v_), 3)) for m_, v_, c_ in zip(*(lambda g_: (g_.median().index, g_.median().values, g_.size().values))(nm.groupby(mon)))}
     O['ztf'][b] = dict(n_comp_ensemble=int(len(comp)), n_faint_comps=len(fcs), periods=res, precursor_aug_nov_2019=prec, episode_2025=ep)
     if b == 'zr': tgt[['mjd', 'rel', 'magerr']].to_csv('analysis/j0313_ztf_r_diff.csv', index=False)
     else: tgt[['mjd', 'rel', 'magerr']].to_csv('analysis/j0313_ztf_g_diff.csv', index=False)
@@ -70,6 +75,8 @@ for b in 'oc':
     O['atlas'][b] = {f'{lo:.2f}-{hi:.2f}': dict(n=int(((d.yr >= lo) & (d.yr < hi)).sum()), rel=round(float(d.rel[(d.yr >= lo) & (d.yr < hi)].median()), 3),
                      err=round(float(mederr(d.rel[(d.yr >= lo) & (d.yr < hi)].to_numpy())), 3))
                      for lo, hi in PER + [(2026.0, 2026.5), (2026.5, 2027.0)] if ((d.yr >= lo) & (d.yr < hi)).sum() >= 8}
+    w = (d.MJD >= Time('2019-08-01').mjd) & (d.MJD < Time('2019-12-01').mjd)   # precursor window, same as ZTF
+    O['atlas'][b]['precursor_aug_nov_2019'] = dict(n=int(w.sum()), rel=round(float(d.rel[w].median()), 3), err=round(float(mederr(d.rel[w].to_numpy())), 3))
 json.dump(O, open('analysis/j0313_longterm.json', 'w'), indent=1)
 for b in [k for k in ('zg', 'zr') if k in O['ztf']]:
     print(b, O['ztf'][b]['n_comp_ensemble'], O['ztf'][b]['n_faint_comps'])

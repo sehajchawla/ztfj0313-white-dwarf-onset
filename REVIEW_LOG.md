@@ -101,3 +101,25 @@ R5.9 Acknowledgments lacked the standard Gaia/DPAC, ZTF (NSF AST-1440341, AST-20
 
 Checked and unchanged: word count 1324 (limit 1500), abstract 139 words (limit 150), 4 pages, no undefined
 references; ZTF quoted errors are ~30% too large (chi2_nu 0.59), so the 6.1 sigma December 16 trend is conservative.
+## Round 6 (Craig's review of v0.4.2; draft v0.4.3)
+
+V6.1 "0.995-1.005" described broad (yearly) bins, not visit means. Text now: yearly means of Gaia transits
+0.995-1.005 (1.6% rms per transit); the six Aug-Oct transits average 0.967 +- 0.007.
+V6.2 Scan-angle twins: j0313_referee.py still normalised to, and drew quiet transits from, all pre-event
+transits (including the precursor). Now pre-2019 July only: 209 twin matches (13 unique transits) within
+10 deg, median 0.993, minimum 0.964 (Craig: 0.964). The old "all >= 0.97" was wrong; blending claim softened
+to "unlikely to cause the December dimming". The precursor (3%) is comparable to the twin minimum and rests
+on ZTF agreement instead.
+V6.3 ATLAS o 0.966 was the 2019.60-2019.96 bin, which runs into mid-December. Explicit Aug 1-Nov 30 window:
+0.955 +- 0.018 (113 exposures; Craig 0.955 +- 0.018). Dropped the 4% / 2% ATLAS quiet-night tails for Dec 19
+and 21. Panel (b) legend now states the ATLAS nightly window (Dec 1-Jan 15).
+V6.4 December 19 peak rates are 0.3% (strict), 0.9% (fresh noise) and 7.2% (loose); text now gives 7.2% and
+states the fresh-noise scale (0.77 = sqrt(chi2_nu)). Zenodo description no longer says "excludes".
+V6.5 2025 drop computed from rounded medians; from unrounded values g is 11.7 +- 2.2% (r unchanged 9.7 +- 2.0%).
+Monthly medians show the ZTF seasonal gap (2025 April-July): low in Jan-Mar (r 0.84-0.91, g 0.89-0.94) and again
+in Aug-Sep (r 0.88-0.90, g 0.84-0.89). Text says so instead of "lasts until ZTF data end". We say August-September
+rather than Craig's "September" because August is also low in both bands (5 r and 3 g nights).
+V6.6 van Roestel et al. report the star 2-9% fainter after the event; now cited, with our finding that this holds
+for r (2-4%) but not g.
+V6.7 README: dropped the "<0.5%" comparison-star / zero-point claims, added the responsibility sentence, synced
+all numbers.
