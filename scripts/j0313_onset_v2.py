@@ -39,7 +39,7 @@ def boot(x, n=5000):
     b = np.median(rng.choice(x, (n, len(x))), 1); return np.median(x), *np.percentile(b, [16, 84, 2.5, 97.5])
 V = t.groupby('visit').agg(t0=('mjd', 'min'), t1=('mjd', 'max'), n=('g', 'size'), g=('g', 'median'),
                            bp=('bp', 'median'), rp=('rp', 'median')).reset_index()
-last = V.visit.max(); q = V[(V.visit < last) & (V.n >= 3)]
+last = V.visit.max(); q = V[(V.t1 < Time('2019-07-01').mjd) & (V.n >= 3)]   # quiet visits: before the precursor
 sysg, sysbp, sysrp = [float(1.4826 * np.median(np.abs(q[c] - q[c].median()))) for c in ('g', 'bp', 'rp')]
 L = t[t.visit == last]; P = V[V.visit == last - 1].iloc[0]
 G, BP, RP = boot(L.g), boot(L.bp), boot(L.rp)

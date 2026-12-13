@@ -66,3 +66,38 @@ Remaining judgement calls (not errors):
 | V5 | Dec 19: about 0.2% strict (fixed residuals), 0.7% with fresh noise, 7% loose | Fresh-noise variant added (noise scaled to the night's χ²ν = 0.59, since quoted errors are about 30% large); 1000 trials per τ. Ours: ≤ 0.3%, ≤ 0.9%, ≤ 7%. All three quoted |
 | V6 | Keep 2025 in one sentence plus panel (a). Drops of 10% (r) and 12% (g) from Jul–Nov 2024; ATLAS and later ZTF images show a rebound | Kept as is |
 | V7 | Fine with being listed on the repository and Zenodo archive with his ORCID | — |
+## Round 5 (strict internal review)
+
+R5.1 Precursor robustness (Gaia). The 6 transits in 2019 Aug-Oct are 0.985, 0.988, 0.970, 0.929, 0.971, 0.960
+(pre-July baseline): mean 0.967, median 0.971, per-transit robust rms 0.016, z(mean) = 4.9. Dropping the
+deepest transit: mean 0.975, z = 3.4. Bootstrap: P(6 random baseline transits average <= 0.967) = 1.5e-5.
+Not driven by one transit. No text change.
+
+R5.2 Quiet-visit statistics included the faded 2019 October visit. visit_sys and the quiet chi2 now use
+visits ending before 2019-07-01 (scripts/j0313_onset_v2.py). visit_sys(G) 0.012 -> 0.007 (6 visits);
+quiet chi2_nu median unchanged (2.6); onset significance 2.5 -> 2.6 sigma; simulations unchanged.
+Text: "0.007 scatter between pre-2019 July visit medians".
+
+R5.3 2025 baseline "2024 July-December" contained the onset (Dec 2024). Now medians of nightly means,
+2025 Jan-Sep vs 2024 Jul-Nov (j0313_longterm.py episode_2025): r 0.875 +- 0.018 vs 0.969 +- 0.008,
+drop 9.7 +- 2.0%; g 0.900 +- 0.020 vs 1.020 +- 0.010, drop 11.8 +- 2.2%; comparison stars 1.000 +- 0.003.
+Matches Craig's independent 10% / 12%.
+
+R5.4 Post-event r offset. Panel (a) shows r 2-4% below its 2018-2019 level in 2020-2024 while g is not;
+a referee would ask. Stated explicitly and left uninterpreted.
+
+R5.5 "Brief dips" (plural) overstated: only December 16 is a resolved dip. Abstract and discussion now singular.
+
+R5.6 December 19 sits at 0.967, the precursor level, not at 1.0. Now stated in abstract and results so the
+reader does not read "flat" as "unobscured".
+
+R5.7 The December 19 simulation applies a G-band random walk to ZTF r. Assumption (grey dimming, supported by
+BP/RP and by ZTF g/r on Dec 29) now stated.
+
+R5.8 Times: "UTC" clarified as geocentric UTC.
+
+R5.9 Acknowledgments lacked the standard Gaia/DPAC, ZTF (NSF AST-1440341, AST-2034437) and ATLAS
+(NASA NN12AR55G, 80NSSC18K0284, 80NSSC18K1575) funding statements. Added.
+
+Checked and unchanged: word count 1324 (limit 1500), abstract 139 words (limit 150), 4 pages, no undefined
+references; ZTF quoted errors are ~30% too large (chi2_nu 0.59), so the 6.1 sigma December 16 trend is conservative.

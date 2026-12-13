@@ -43,10 +43,10 @@
    0.013
   ],
   "visit_sys": {
-   "g": 0.012,
-   "bp": 0.089,
-   "rp": 0.106,
-   "n_visits": 7
+   "g": 0.007,
+   "bp": 0.049,
+   "rp": 0.084,
+   "n_visits": 6
   },
   "depth_ratio_bp": [
    1.15,
@@ -492,7 +492,7 @@
    "z": -3.8
   }
  ],
- "onset_significance_sigma": 2.5,
+ "onset_significance_sigma": 2.6,
  "atlas_quiet": {
   "o": {
    "n_nights": 128,

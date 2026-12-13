@@ -43,7 +43,15 @@ for b, s in (('zg', 'g'), ('zr', 'r')):
     pt = nightly_median(tgt); pc = [x for x in (nightly_median(s_) for s_ in fcs) if x]
     prec = dict(target_median=round(pt[0], 3), target_err=round(pt[1], 3), n_nights=pt[2],
                 comps_median=round(float(np.median([x[0] for x in pc])), 3), comps_sd=round(float(np.std([x[0] for x in pc])), 3), n_comps=len(pc))
-    O['ztf'][b] = dict(n_comp_ensemble=int(len(comp)), n_faint_comps=len(fcs), periods=res, precursor_aug_nov_2019=prec)
+    # 2025 episode: median of nightly means in 2024 Jul-Nov (before) vs 2025 Jan-Sep (ZTF data end 2025 Sep)
+    def nm_block(lo, hi):
+        a_ = nightly_median(tgt, lo, hi); c_ = [x for x in (nightly_median(s_, lo, hi) for s_ in fcs) if x]
+        return dict(target_median=round(a_[0], 3), target_err=round(a_[1], 3), n_nights=a_[2],
+                    comps_median=round(float(np.median([x[0] for x in c_])), 3), comps_sd=round(float(np.std([x[0] for x in c_])), 3))
+    ep = dict(before_2024_jul_nov=nm_block('2024-07-01', '2024-12-01'), during_2025_jan_sep=nm_block('2025-01-01', '2025-10-01'))
+    ep['drop'] = round(1 - ep['during_2025_jan_sep']['target_median'] / ep['before_2024_jul_nov']['target_median'], 3)
+    ep['drop_err'] = round(float(np.hypot(ep['during_2025_jan_sep']['target_err'], ep['before_2024_jul_nov']['target_err'])), 3)
+    O['ztf'][b] = dict(n_comp_ensemble=int(len(comp)), n_faint_comps=len(fcs), periods=res, precursor_aug_nov_2019=prec, episode_2025=ep)
     if b == 'zr': tgt[['mjd', 'rel', 'magerr']].to_csv('analysis/j0313_ztf_r_diff.csv', index=False)
     else: tgt[['mjd', 'rel', 'magerr']].to_csv('analysis/j0313_ztf_g_diff.csv', index=False)
 # Gaia
@@ -67,5 +75,6 @@ for b in [k for k in ('zg', 'zr') if k in O['ztf']]:
     print(b, O['ztf'][b]['n_comp_ensemble'], O['ztf'][b]['n_faint_comps'])
     for k, v in O['ztf'][b]['periods'].items(): print('  ', k, v)
 print('precursor', {b: O['ztf'][b]['precursor_aug_nov_2019'] for b in O['ztf']})
+print('episode2025', {b: O['ztf'][b]['episode_2025'] for b in O['ztf']})
 print('gaia', O['gaia'])
 for b in 'oc': print('atlas', b, {k: (v['rel'], v['err']) for k, v in O['atlas'][b].items()})

@@ -43,9 +43,10 @@ from that fit are as flat and as bright as December 19 in at most 0.3% of trials
 noise in place of the night's residuals; at most 7% if only no significant excess scatter is required). The gap from the quiet run to the first faint Gaia
 transit is 6.4 days.
 
-**4. A second, shallower dimming from 2024 December.** Differential ZTF falls from 0.966 ± 0.008 (r)
-and 1.009 ± 0.009 (g) in 2024 July-December to 0.85-0.89 and 0.87-0.90 in 2025, until ZTF data end
-in 2025 September. ATLAS o and c are also low in 2025 and recover during 2026.
+**4. A second, shallower dimming from 2024 December.** Medians of differential ZTF nightly means in
+2025 January-September are 9.7 ± 2.0% (r) and 11.8 ± 2.2% (g) below 2024 July-November (comparison
+stars change by <0.5%). The decline starts in 2024 December and lasts at least until ZTF data end in
+2025 September. ATLAS o is also low in 2025 and recovers during 2026.
 
 **Checks against artefacts.** No other Gaia DR4 source lies within 10″ (the faint red star 2.6″
 away noted by van Roestel et al. is not in DR4). Quiet Gaia transits at the same scan angles as the
