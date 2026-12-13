@@ -149,10 +149,11 @@ for r in Nr[Nr.n >= 20].itertuples():
     # flicker-only: OU with the Gaia DRW rms added to the night; joint: the night replaced by a Gaia-like state
     # (mean = DRW mu, same OU) plus the night's noise and a nightly zero-point offset N(0, sigma_sys); detected if
     # chi2/nu > crit99 or the weighted mean is > 2.33 sigma_tot below nominal (one-sided 1%).
-    det = {}; detj = {}; pval = {}; pstr = {}; ssys_ = sys_of(Nq[Nq.filtercode == 'zr']); stot = float(np.hypot(w.sum()**-0.5, ssys_))
+    NT = 1000   # trials per correlation time
+    det = {}; detj = {}; pval = {}; pstr = {}; pfresh = {}; ssys_ = sys_of(Nq[Nq.filtercode == 'zr']); stot = float(np.hypot(w.sum()**-0.5, ssys_))
     for tau in (5, 15, 30, 60, 120, 240, 320):
-        hits = hj = pv = ps = 0
-        for k in range(300):
+        hits = hj = pv = ps = pf = 0
+        for k in range(NT):
             y = np.zeros(len(tt)); y[0] = rng.normal(0, sig)
             for i in range(1, len(tt)):
                 a = np.exp(-(tt[i] - tt[i - 1]) / tau); y[i] = a * y[i - 1] + rng.normal(0, sig * np.sqrt(1 - a * a))
@@ -165,12 +166,17 @@ for r in Nr[Nr.n >= 20].itertuples():
             hj += cj or (mj - 1) / stot < -2.326
             pv += (not cj) and mj >= m        # no excess scatter (chi2 below crit99) and as bright as observed
             ps += (c2j <= c2) and mj >= m      # strict: as flat (chi2 <= observed) and as bright as observed
-        det[tau] = round(hits / 300, 2); detj[tau] = round(hj / 300, 2); pval[tau] = round(pv / 300, 3); pstr[tau] = round(ps / 300, 3)
+            # strict, with fresh Gaussian noise (quoted errors scaled to the night's observed chi2/nu, which is < 1)
+            # instead of the night's own residuals
+            xf = muk + y + rng.normal(0, d.rele.to_numpy() * np.sqrt(c2)) + rng.normal(0, ssys_); mf = (xf * w).sum() / w.sum()
+            pf += ((((xf - mf) / d.rele)**2).sum() / (len(d) - 1) <= c2) and mf >= m
+        det[tau] = round(hits / NT, 3); detj[tau] = round(hj / NT, 3); pval[tau] = round(pv / NT, 4); pstr[tau] = round(ps / NT, 4); pfresh[tau] = round(pf / NT, 4)
     intr.append(dict(t=iso(r.t0), n=int(r.n), span_h=round(span * 24, 2), chi2nu=round(c2, 2),
                      bin10_rms=round(float(b.std()), 3), n_bins=int(len(b)),
                      chi2nu_crit99=round(float(crit), 2), inj_sigma=round(sig, 3), detect_frac_by_tau_min=det,
                      joint_detect_frac_by_tau_min=detj, p_as_bright_and_flat_by_tau_min=pval,
-                     p_strict_by_tau_min=pstr))
+                     p_strict_by_tau_min=pstr,
+                     p_strict_fresh_noise_by_tau_min=pfresh, n_trials=NT))
 OUT['ztf']['intranight'] = intr
 # depth of first Gaia transit vs last good ZTF night: significance of the change
 d1 = (good.rel - OUT['gaia']['g'][0]); s1 = np.hypot(np.hypot(good.err, ssys), sysg)

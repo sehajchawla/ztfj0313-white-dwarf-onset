@@ -54,3 +54,15 @@ Remaining judgement calls (not errors):
 | R8 | Gaia transit quality | Event transits have 8–9 CCDs (no low-n transits); all 99 transits pass n ≥ 5 | Passes |
 | R9 | Is the precursor intrinsic to the star? | Teff 9720 K, log g 8.27: outside the ZZ Ceti strip | Worded as "suggests obscuring material" |
 
+
+## Round 4: Craig Vander Galien's independent check of v0.4 (Dec 13)
+
+| # | Point | Resolution |
+|---|---|---|
+| V1 | Both declines reproduced with different comparison stars: Aug–Nov 2019 r 0.953, g 0.943. Gaia's 6 transits average 0.967, with nearby stars steady | Confirmed |
+| V2 | Say "fainter in Aug–Nov" (August alone is less clear) | Abstract, results and discussion reworded |
+| V3 | ATLAS o is weak in his nightly reduction | Now "consistent but weak" |
+| V4 | Add the median-of-nightly-means step to the script. The decimal-year bin includes the 53 Dec 16 exposures | j0313_longterm.py now outputs precursor_aug_nov_2019 (nightly means first): r 0.956 ± 0.008, g 0.950 ± 0.012; comparison stars 0.993/0.997 |
+| V5 | Dec 19: about 0.2% strict (fixed residuals), 0.7% with fresh noise, 7% loose | Fresh-noise variant added (noise scaled to the night's χ²ν = 0.59, since quoted errors are about 30% large); 1000 trials per τ. Ours: ≤ 0.3%, ≤ 0.9%, ≤ 7%. All three quoted |
+| V6 | Keep 2025 in one sentence plus panel (a). Drops of 10% (r) and 12% (g) from Jul–Nov 2024; ATLAS and later ZTF images show a rebound | Kept as is |
+| V7 | Fine with being listed on the repository and Zenodo archive with his ORCID | — |

@@ -116,6 +116,14 @@
      "comps_sd": 0.031,
      "n_comps": 15
     }
+   },
+   "precursor_aug_nov_2019": {
+    "target_median": 0.95,
+    "target_err": 0.012,
+    "n_nights": 38,
+    "comps_median": 0.997,
+    "comps_sd": 0.006,
+    "n_comps": 15
    }
   },
   "zr": {
@@ -250,6 +258,14 @@
      "comps_sd": 0.012,
      "n_comps": 14
     }
+   },
+   "precursor_aug_nov_2019": {
+    "target_median": 0.956,
+    "target_err": 0.008,
+    "n_nights": 46,
+    "comps_median": 0.993,
+    "comps_sd": 0.009,
+    "n_comps": 14
    }
   }
  },

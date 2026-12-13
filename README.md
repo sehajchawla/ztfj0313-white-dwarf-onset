@@ -22,11 +22,12 @@ quiet December 19 ZTF run to the first faint Gaia transit. (d) The December 16 a
 All fluxes are relative to the level before 2019 July. ZTF long-term values use differential
 photometry against 22-31 steady stars on the same CCD quadrant.
 
-**1. A precursor fade from 2019 August.** Gaia visit means were constant from 2014 to mid-2019
-(0.995-1.005) and fell to 0.967 ± 0.007 in 2019 August-October. ZTF nightly medians in 2019
-August-November are 0.956 ± 0.008 (r) and 0.950 ± 0.013 (g), and ATLAS o gives 0.966 ± 0.019.
-Faint comparison stars stay within 0.5% of unity, and the same months of 2018 were normal, so this
-is not a seasonal calibration effect.
+**1. A precursor fade in 2019 August-November.** Gaia visit means were constant from 2014 to
+mid-2019 (0.995-1.005) and fell to 0.967 ± 0.007 in 2019 August-October. Medians of ZTF nightly means
+in 2019 August-November are 0.956 ± 0.008 (r) and 0.950 ± 0.012 (g), while faint comparison stars stay
+within 0.7% of unity; ATLAS o is consistent but weak (0.966 ± 0.019). The same months of 2018 were
+normal, so this is not a seasonal calibration effect. Reproduced independently by C. Vander Galien
+with a different comparison-star set.
 
 **2. A short dip on 2019 December 16.** 51 ZTF r exposures from 03:33 to 04:06 UTC rise from 0.86
 to 0.94, 12.3 ± 2.0% in a linear fit (6.1σ). Differential photometry gives the same rise. None of
@@ -38,8 +39,8 @@ UTC have a weighted mean of 0.967 ± 0.004 (± 0.033 with the night-to-night sys
 χ²/ν = 0.59. Gaia's 29 transits from December 25 14:34 to December 29 20:38 UTC have a median of
 0.879 (95%: 0.842-0.896) and range from 0.70 to 0.97. A damped-random-walk fit gives an intrinsic
 rms of 5.8% and a correlation time of about 1.6 h (95% upper limit 5.4 h). Simulated nights drawn
-from that fit are as flat and as bright as December 19 in at most 0.3% of trials (at most 7% if only
-no significant excess scatter is required). The gap from the quiet run to the first faint Gaia
+from that fit are as flat and as bright as December 19 in at most 0.3% of trials (0.9% with fresh
+noise in place of the night's residuals; at most 7% if only no significant excess scatter is required). The gap from the quiet run to the first faint Gaia
 transit is 6.4 days.
 
 **4. A second, shallower dimming from 2024 December.** Differential ZTF falls from 0.966 ± 0.008 (r)

@@ -35,7 +35,15 @@ for b, s in (('zg', 'g'), ('zr', 'r')):
         if len(x) >= 5:
             res[f'{lo:.2f}-{hi:.2f}'] = dict(n=int(len(x)), rel=round(float(np.median(x)), 3), err=round(float(mederr(x)), 3),
                                           comps_median=round(float(np.median(cm)), 3) if cm else None, comps_sd=round(float(np.std(cm)), 3) if cm else None, n_comps=len(cm))
-    O['ztf'][b] = dict(n_comp_ensemble=int(len(comp)), n_faint_comps=len(fcs), periods=res)
+    # precursor: median of NIGHTLY means in 2019 Aug 1 - Nov 30 (nightly means first, so dense runs count once;
+    # the Dec 16 run is outside this window), for the target and for each faint comparison star
+    def nightly_median(d_, lo='2019-08-01', hi='2019-12-01'):
+        w_ = d_[(d_.mjd > Time(lo).mjd) & (d_.mjd < Time(hi).mjd)]; N_ = w_.groupby(np.floor(w_.mjd - 0.5)).rel.mean()
+        return (float(np.median(N_)), float(1.2533 * np.std(N_) / np.sqrt(len(N_))), int(len(N_))) if len(N_) >= 3 else None
+    pt = nightly_median(tgt); pc = [x for x in (nightly_median(s_) for s_ in fcs) if x]
+    prec = dict(target_median=round(pt[0], 3), target_err=round(pt[1], 3), n_nights=pt[2],
+                comps_median=round(float(np.median([x[0] for x in pc])), 3), comps_sd=round(float(np.std([x[0] for x in pc])), 3), n_comps=len(pc))
+    O['ztf'][b] = dict(n_comp_ensemble=int(len(comp)), n_faint_comps=len(fcs), periods=res, precursor_aug_nov_2019=prec)
     if b == 'zr': tgt[['mjd', 'rel', 'magerr']].to_csv('analysis/j0313_ztf_r_diff.csv', index=False)
     else: tgt[['mjd', 'rel', 'magerr']].to_csv('analysis/j0313_ztf_g_diff.csv', index=False)
 # Gaia
@@ -58,5 +66,6 @@ json.dump(O, open('analysis/j0313_longterm.json', 'w'), indent=1)
 for b in [k for k in ('zg', 'zr') if k in O['ztf']]:
     print(b, O['ztf'][b]['n_comp_ensemble'], O['ztf'][b]['n_faint_comps'])
     for k, v in O['ztf'][b]['periods'].items(): print('  ', k, v)
+print('precursor', {b: O['ztf'][b]['precursor_aug_nov_2019'] for b in O['ztf']})
 print('gaia', O['gaia'])
 for b in 'oc': print('atlas', b, {k: (v['rel'], v['err']) for k, v in O['atlas'][b].items()})
