@@ -22,8 +22,8 @@ quiet December 19 ZTF run to the first faint Gaia transit. (d) The December 16 a
 All fluxes are relative to the level before 2019 July. ZTF long-term values use differential
 photometry against 22-31 steady stars on the same CCD quadrant.
 
-**1. A precursor fade in 2019 August-November.** Yearly means of Gaia transits were 0.995-1.005 from
-2014 to mid-2019 (1.6% rms per transit), but the six transits in 2019 August-October average 0.967 ± 0.007. Medians of ZTF nightly means
+**1. A precursor fade in 2019 August-November.** Gaia transit means in five broad time bins were 0.995-1.005
+from 2014 to mid-2019 (1.6% robust scatter per transit), but the six transits in 2019 August-October average 0.967 ± 0.007. Medians of ZTF nightly means
 in 2019 August-November are 0.956 ± 0.008 (r) and 0.950 ± 0.012 (g), while faint comparison stars stay
 within 0.7% of unity; ATLAS o is consistent but weak (0.955 ± 0.018). The same months of 2018 were
 normal, so this is not a seasonal calibration effect. Reproduced independently by C. Vander Galien
@@ -40,14 +40,14 @@ UTC have a weighted mean of 0.967 ± 0.004 (± 0.033 with the night-to-night sys
 0.879 (95%: 0.842-0.896) and range from 0.70 to 0.97. A damped-random-walk fit gives an intrinsic
 rms of 5.8% and a correlation time of about 1.6 h (95% upper limit 5.4 h). Simulated nights drawn
 from that fit are as flat and as bright as December 19 in at most 0.3% of trials (0.9% with fresh
-noise at 0.77 times the quoted errors, matching the night's χ²/ν; at most 7.2% if only no significant
-excess scatter is required). The gap from the quiet run to the first faint Gaia
+noise at 0.77 times the quoted errors, matching the night's χ²/ν; at most 7.2% were as bright as observed and showed
+no significant excess scatter). The gap from the quiet run to the first faint Gaia
 transit is 6.4 days.
 
 **4. A second, shallower dimming from 2024 December.** Medians of differential ZTF nightly means in
 2025 January-September are 9.7 ± 2.0% (r) and 11.7 ± 2.2% (g) below 2024 July-November. The decline
 starts in 2024 December; the star is low in 2025 January-March and, after the seasonal gap, again in
-August-September, when ZTF data end. Van Roestel et al. find the star 2-9% fainter after the 2019
+August-September. Van Roestel et al. find the star 2-9% fainter after the 2019
 event; in our differential photometry this holds for r (2-4%) but not for g. ATLAS o is also low in 2025 and recovers during 2026.
 
 **Checks against artefacts.** No other Gaia DR4 source lies within 10″ (the faint red star 2.6″

@@ -123,3 +123,13 @@ V6.6 van Roestel et al. report the star 2-9% fainter after the event; now cited,
 for r (2-4%) but not g.
 V6.7 README: dropped the "<0.5%" comparison-star / zero-point claims, added the responsibility sentence, synced
 all numbers.
+
+## Round 7 (Craig's review of v0.4.3; draft v0.4.4)
+
+V7.1 Craig independently confirms August 2025 is low (r 0.894 on 5 nights, 0.891 without the Sep 1 UTC exposure;
+g 0.897 on 3 nights). "August-September" kept.
+V7.2 Gaia baseline: "yearly means" was inexact (the first bin spans 2014-2015). Now "means in five broad time bins"
+and "1.6% robust scatter per transit" (1.4826 x MAD).
+V7.3 Loose December 19 test now worded as a joint condition: "at most 7.2% were as bright as observed and showed no
+significant excess scatter". Zenodo calls 0.3-7.2% the peak rates across the tested timescales.
+V7.4 Dropped "when ZTF data end" (later ZTF images exist; our light curves stop in 2025 September).
