@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "ZTF J0313+5206: a precursor fade and an intermittent onset of the 2019 debris obscuration of a white dwarf (code and data)"
+message: "If you use this code or these results, please cite the Zenodo archive of this repository."
+type: software
+authors:
+  - family-names: Chawla
+    given-names: Sehaj Hitesh
+    orcid: "https://orcid.org/0009-0009-6806-8566"
+    affiliation: "Independent Researcher"
+  - family-names: Vander Galien
+    given-names: Craig
+    orcid: "https://orcid.org/0009-0002-7714-2210"
+    affiliation: "Independent Researcher"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: "MIT"
+repository-code: "https://github.com/sehajchawla/ztfj0313-white-dwarf-onset"
+keywords:
+  - astronomy
+  - white dwarfs
+  - planetary debris
+  - Gaia DR4
+  - ZTF
+  - ATLAS

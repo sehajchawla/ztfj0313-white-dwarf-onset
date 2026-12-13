@@ -1,0 +1,81 @@
+{
+ "neighbours": [
+  {
+   "source_id": 445943327607739520,
+   "sep": 0.207,
+   "phot_g_mean_mag": 19.006999969482422,
+   "phot_bp_mean_mag": 19.155000686645508,
+   "phot_rp_mean_mag": 18.679000854492188
+  }
+ ],
+ "norm": {
+  "n_transits": 99,
+  "n_event": 29,
+  "median_ratio_all_over_quiet": 0.9881
+ },
+ "quiet": {
+  "n": 70,
+  "err_scale": 1.29,
+  "rms": 0.0179,
+  "fov_offset": -0.0056
+ },
+ "event_angles": [
+  0.0,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0,
+  9.0,
+  10.0,
+  11.0,
+  12.0,
+  13.0,
+  14.0,
+  15.0,
+  17.0,
+  179.0
+ ],
+ "quiet_twins_same_angle": {
+  "n": 255,
+  "median": 0.9936,
+  "p2_5": 0.966,
+  "min": 0.966
+ },
+ "event_fov": {
+  "1": {
+   "n": 16,
+   "median": 0.88
+  },
+  "2": {
+   "n": 13,
+   "median": 0.869
+  }
+ },
+ "structure_fn": {
+  "106min": {
+   "n": 12,
+   "rms_dg": 0.0757,
+   "rms_noise": 0.0319
+  },
+  "6h": {
+   "n": 24,
+   "rms_dg": 0.0792,
+   "rms_noise": 0.053
+  },
+  "8-30h": {
+   "n": 151,
+   "rms_dg": 0.0849,
+   "rms_noise": 0.0424
+  },
+  ">30h": {
+   "n": 207,
+   "rms_dg": 0.0954,
+   "rms_noise": 0.056
+  }
+ },
+ "event_rms_intrinsic": 0.0512
+}
