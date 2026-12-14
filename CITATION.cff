@@ -22,3 +22,11 @@ keywords:
   - Gaia DR4
   - ZTF
   - ATLAS
+doi: "10.5281/zenodo.25173125"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25173125"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25173126"
+    description: "Version 1.0.0"

@@ -3,7 +3,9 @@
 **Sehaj Hitesh Chawla** (Independent Researcher) · ORCID [0009-0009-6806-8566](https://orcid.org/0009-0009-6806-8566)
 **Craig Vander Galien** (Independent Researcher) · ORCID [0009-0002-7714-2210](https://orcid.org/0009-0002-7714-2210)
 
-DOI: to be added when the first release is archived on Zenodo.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25173125.svg)](https://doi.org/10.5281/zenodo.25173125)
+
+Cite all versions: [doi:10.5281/zenodo.25173125](https://doi.org/10.5281/zenodo.25173125) · version 1.0.0: [doi:10.5281/zenodo.25173126](https://doi.org/10.5281/zenodo.25173126)
 
 The white dwarf **ZTF J0313+5206** (Gaia DR4 445943327607739520; G = 19.0; DA, no detected metals)
 was found by [van Roestel et al. (2026)](https://arxiv.org/abs/2609.08923) to undergo a single,
